@@ -74,6 +74,15 @@ class FeaturedPropertiesController < ApplicationController
 
     @featured_properties = search[:results]
     @active_filters      = search[:active_filters]
+
+    respond_to do |format|
+      format.html { render "index" }
+      format.js {
+        # NOTE: We must explicitly disable layout here because Rails thinks we
+        # want to use "pulse" layout that we specify in the ApplicationController.
+        render "index", layout: false
+      }
+    end
   end
 
   # GET /featured_properties/autocomplete.json
