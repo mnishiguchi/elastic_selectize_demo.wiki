@@ -208,6 +208,7 @@ end
 ```
 
 #### Configure the autocomplete suggestion
+We subclass the main search class and override methods to suit the autocomplete suggestions.
 
 ```rb
 class FeaturedPropertyAutocomplete < FeaturedPropertySearch
